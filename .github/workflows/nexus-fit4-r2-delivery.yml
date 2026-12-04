@@ -1,0 +1,25 @@
+name: Livrer Nexus FIT4-R2
+on:
+  push:
+    branches: ['delivery/nexus-fit4-r2']
+    paths: ['livraisons/nexus/FIT4-R2/VALIDATED.sha256']
+permissions:
+  contents: write
+jobs:
+  livrer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Assembler les quatre fragments validés et publier le JAR
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          base="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/livraisons/nexus/FIT4-R2"
+          jar='Nexus-FIT4-R2-1.21.11.jar'
+          sha='ec115155e7f09ab2341179dfae06dd7abb273623fc1108c4c1c5f8c6894db3b4'
+          for n in 01 02 03 04; do curl --fail --silent --show-error --retry 3 "$base/paquet/Nexus.part$n" >> "$jar"; done
+          printf '%s  %s\n' "$sha" "$jar" | sha256sum --check
+          unzip -tq "$jar"
+          gh release create nexus-fit4-r2-mc1.21.11 "$jar" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false --title 'Nexus FIT4-R2 · Fabric 1.21.11' --notes "Cache client persistant des couches 3D. SHA-256 : $sha. Sources et contrôles sur la branche de livraison."
