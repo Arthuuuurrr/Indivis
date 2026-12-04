@@ -1,0 +1,6 @@
+NexusCharacters FIT4-R2 pour Fabric 1.21.11.
+1. Extraire tout le ZIP (ne pas lancer le script depuis la vue ZIP).
+2. Windows : double-cliquer sur Assembler-Windows.cmd. Autre système : python3 assembler.py.
+3. Le script ne télécharge rien. Il vérifie le SHA-256 avant de produire Nexus-FIT4-R2-1.21.11.jar.
+4. Fermer le jeu, garder une copie du Nexus précédent hors de mods, puis le remplacer. Garder les dépendances existantes.
+SHA-256 : ec115155e7f09ab2341179dfae06dd7abb273623fc1108c4c1c5f8c6894db3b4
