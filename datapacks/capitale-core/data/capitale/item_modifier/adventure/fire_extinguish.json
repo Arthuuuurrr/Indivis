@@ -1,8 +1,0 @@
-{
-  "function": "minecraft:set_components",
-  "components": {
-    "minecraft:can_break": {
-      "blocks": "#capitale:adventure_breakables"
-    }
-  }
-}
